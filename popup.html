@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Audio Master Pro</title>
+    <link rel="stylesheet" href="popup.css">
+</head>
+
+<body>
+    <div class="glass-panel header">
+        <div class="header-left">
+            <h1>Audio Master Pro</h1>
+            <div id="status">Status: Disconnected</div>
+        </div>
+        <button id="toggle-capture">Start Capture</button>
+    </div>
+
+    <!-- Main Wrapper for Visual Balance -->
+    <div class="main-wrapper">
+        <!-- Left Side: Master Volume -->
+        <div class="glass-panel volume-panel">
+            <div class="volume-header">
+                <h3 class="master-header">MASTER</h3>
+            </div>
+
+            <button id="reset-volume-btn" class="volume-reset-btn" title="Reset to 100%">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5"
+                    stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M23 4v6h-6"></path>
+                    <path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"></path>
+                </svg>
+            </button>
+
+            <div class="volume-slider-container">
+                <span id="val-master-volume" class="volume-label">100%</span>
+                <input type="range" id="master-volume" min="0" max="150" value="100" step="1" orient="vertical">
+            </div>
+            <span class="volume-subtext">VOL</span>
+        </div>
+
+        <!-- Right Side: EQ & Effects -->
+        <div class="right-column">
+            <div class="glass-panel eq-panel">
+                <div class="eq-header-row">
+                    <h3 class="cyan-header">10-BAND EQUALIZER</h3>
+                    <div class="preset-controls">
+                        <select id="eq-presets" class="preset-select">
+                            <option value="custom">Custom (Bhai-Pro)</option>
+                            <option value="flat">Flat (Default)</option>
+                            <option value="bhai-bass">Bhai-Bass Elite 🔈</option>
+                            <option value="bhai-pro-master">Bhai-Pro Master 💎</option>
+                            <option value="cinema">Cinema Elite 🎬</option>
+                            <option value="studio">Studio Clean 🎧</option>
+                        </select>
+                        <button id="reset-eq-btn" class="reset-btn">Reset EQ</button>
+                    </div>
+                </div>
+
+                <div class="sliders-wrapper" id="eq-sliders-wrapper">
+                    <div class="scale-col">
+                        <span class="s-top">+15dB</span>
+                        <span class="s-mid">0</span>
+                        <span class="s-bot">-15dB</span>
+                    </div>
+                    <!-- Sliders injected by JS -->
+                </div>
+            </div>
+
+            <!-- New: The Bass Factory
+            <div class="glass-panel bass-factory" id="the-bass-factory">
+                <h3 class="cyan-header">THE BASS FACTORY</h3>
+                <div class="fx-control">
+                    <label for="x-bass-slider">X-Bass (Punch - 80Hz)</label>
+                    <span class="val-display" id="val-x-bass">+0 dB</span>
+                    <input type="range" id="x-bass-slider" class="x-bass-ctrl" min="0" max="20" value="0" step="1">
+                </div>
+                <div class="fx-control">
+                    <label for="z-bass-slider">Z-Bass (Rumble - 35Hz)</label>
+                    <span class="val-display" id="val-z-bass">+0 dB</span>
+                    <input type="range" id="z-bass-slider" class="z-bass-ctrl" min="0" max="15" value="0" step="1">
+                </div>
+                <div class="fx-control">
+                    <div class="header-inline">
+                        <label for="z-surround-slider">Z-Surround (3D Expander)</label>
+                        <label class="switch-mini">
+                            <input type="checkbox" id="z-surround-toggle">
+                            <span class="slider-mini round"></span>
+                        </label>
+                    </div>
+                    <span class="val-display" id="val-z-surround">0%</span>
+                    <input type="range" id="z-surround-slider" class="z-surround-ctrl" min="0" max="100" value="0"
+                        step="1">
+                </div>
+            </div>
+        </div>
+    </div> -->
+
+
+
+
+            <div class="glass-panel bass-factory" id="the-bass-factory">
+                <h3 class="cyan-header">THE BASS FACTORY</h3>
+
+                <div class="bass-inner-box">
+                    <div class="fx-control">
+                        <label for="bass-boost">Deep Bass Boost</label>
+                        <span class="val-display" id="val-bass">+0 dB</span>
+                        <input type="range" id="bass-boost" min="0" max="15" value="0" step="0.5">
+                    </div>
+
+                    <div class="fx-control">
+                        <label for="x-bass-slider">X-Bass (Punch - 80Hz)</label>
+                        <span class="val-display" id="val-x-bass">+0 dB</span>
+                        <input type="range" id="x-bass-slider" class="x-bass-ctrl" min="0" max="20" value="0" step="1">
+                    </div>
+
+                    <div class="fx-control">
+                        <label for="z-bass-slider">Z-Bass (Rumble - 35Hz)</label>
+                        <span class="val-display" id="val-z-bass">+0 dB</span>
+                        <input type="range" id="z-bass-slider" class="z-bass-ctrl" min="0" max="15" value="0" step="1">
+                    </div>
+
+                    <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.05); margin: 15px 0;">
+
+                    <div class="fx-control">
+                        <label for="z-surround-slider">Z-Surround</label>
+                        <span class="val-display" id="val-z-surround">0%</span>
+                        <input type="range" id="z-surround-slider" class="z-surround-ctrl" min="0" max="100" value="0"
+                            step="1">
+                        <input type="checkbox" id="z-surround-toggle" style="display: none;" checked>
+                    </div>
+                </div>
+            </div>
+
+
+
+            <!-- Effects and Playback (remains below or within flow as needed) -->
+            <div class="bottom-panels">
+
+                <div class="glass-panel effects-panel">
+                    <h3 class="cyan-header">MASTER EFFECTS</h3>
+
+                    <div class="effects-inner-box master-effects-inner-box">
+                        <div class="fx-control">
+                            <label for="reverb">Reverb (Theatre Hall)</label>
+                            <span class="val-display" id="val-reverb">0</span>
+                            <input type="range" id="reverb" min="0" max="1" value="0" step="0.05">
+                        </div>
+                        <div class="fx-control">
+                            <label for="3d-effect">3D Focus Effect</label>
+                            <span class="val-display" id="val-3d-effect">0</span>
+                            <input type="range" id="3d-effect" min="0" max="1" value="0" step="0.05">
+                        </div>
+
+                        <hr style="border: 0; height: 1px; background: rgba(255, 255, 255, 0.05); margin: 15px 0;">
+
+                        <div class="fx-control">
+                            <label for="surround-71">7.1 Surround</label>
+                            <span class="val-display" id="val-surround-71">0</span>
+                            <input type="range" id="surround-71" min="0" max="1" value="0" step="0.05">
+                        </div>
+                        <div class="fx-control">
+                            <label for="surround-width">Speaker Spread (Horizontal)</label>
+                            <span class="val-display" id="val-surround-width">1.0x</span>
+                            <input type="range" id="surround-width" min="0.5" max="2.0" value="1.0" step="0.1">
+                        </div>
+                        <div class="fx-control">
+                            <label for="surround-width">Room Depth (Vertical)</label>
+                            <span class="val-display" id="val-surround-depth">5.0m</span>
+                            <input type="range" id="surround-depth" min="2" max="15" value="5" step="1">
+                        </div>
+
+                        <div class="dsp-centered-row">
+                            <button id="dsp-toggle" data-active="false">DSP: OFF</button>
+                        </div>
+                    </div>
+                </div>
+
+
+                <div class="glass-panel" id="8d-audio-panel">
+                    <div class="header-with-icon">
+                        <svg class="spatial-icon" viewBox="0 0 24 24" width="18" height="18" fill="none"
+                            stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="3"></circle>
+                            <path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18z"></path>
+                            <path d="M12 2v2"></path>
+                            <path d="M12 20v2"></path>
+                            <path d="M20 12h2"></path>
+                            <path d="M2 12h2"></path>
+                        </svg>
+                        <h3 class="cyan-header">8D SPATIAL AUDIO</h3>
+                    </div>
+
+                    <div class="effects-inner-box spatial-inner-box">
+                        <div class="fx-control">
+                            <div class="header-inline">
+                                <label for="8d-speed-slider">Rotation Speed</label>
+                                <label class="switch-mini">
+                                    <input type="checkbox" id="8d-toggle">
+                                    <span class="slider-mini round"></span>
+                                </label>
+                            </div>
+                            <span class="val-display" id="val-8d-speed">1.0x</span>
+                            <input type="range" id="8d-speed-slider" class="fx-slider slider-8d" min="0.1" max="3.0"
+                                value="1.0" step="0.1">
+                        </div>
+                    </div>
+                </div>
+
+                <div class="glass-panel playback-panel">
+                    <h3 class="cyan-header">PLAYBACK CONTROL</h3>
+                    <div class="fx-control">
+                        <label for="playback-speed">Playback Speed</label>
+                        <span class="val-display" id="val-speed">1.00x</span>
+                        <input type="range" id="playback-speed" min="0.25" max="2.0" value="1.0" step="0.05">
+                    </div>
+                    <div class="fx-control pb-pitch-control">
+                        <label>Pitch Lock (Preserve Pitch)</label>
+                        <button id="pitch-lock-btn" class="pitch-on">ON</button>
+                    </div>
+                </div>
+            </div>
+
+            <script src="popup.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,25 @@
+{
+  "manifest_version": 3,
+  "name": "Audio Master Pro",
+  "version": "4.0",
+  "description": "10-Band EQ, Deep Bass, 3D Surround, Reverb, and Playback Controls.",
+  "permissions": [
+    "tabCapture",
+    "activeTab",
+    "offscreen",
+    "storage",
+    "scripting",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Audio Master Pro"
+  }
+}
